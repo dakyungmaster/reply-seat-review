@@ -1,6 +1,11 @@
 
 const seatMap = document.getElementById("seat-map");
 
+const modal = document.getElementById("seat-modal");
+const closeModalButton = document.getElementById("close-modal");
+const modalSeatTitle = document.getElementById("modal-seat-title");
+const writeReviewButton = document.getElementById("write-review-button");
+
 const rows = ["A", "B", "C", "D", "E", "F", "G", "H", "I"];
 
 const seatWidth = 48;
@@ -14,6 +19,8 @@ const topStart = 48;
 
 const svgNS = "http://www.w3.org/2000/svg";
 
+let selectedSeat = null;
+
 function createSvgElement(tag, attributes = {}) {
   const element = document.createElementNS(svgNS, tag);
 
@@ -22,6 +29,29 @@ function createSvgElement(tag, attributes = {}) {
   });
 
   return element;
+}
+
+function openSeatModal(seatId) {
+  selectedSeat = seatId;
+
+  modalSeatTitle.textContent = `${seatId} 좌석`;
+
+  modal.hidden = false;
+  closeModalButton.focus();
+}
+
+function closeSeatModal() {
+  modal.hidden = true;
+
+  if (selectedSeat) {
+    const selectedGroup = seatMap.querySelector(
+      `[data-seat="${selectedSeat}"]`
+    );
+
+    if (selectedGroup) {
+      selectedGroup.focus();
+    }
+  }
 }
 
 function createSeat(x, y, seatNumber, row) {
@@ -55,13 +85,13 @@ function createSeat(x, y, seatNumber, row) {
   group.appendChild(text);
 
   group.addEventListener("click", () => {
-    console.log(`${seatId} 좌석 선택`);
+    openSeatModal(seatId);
   });
 
   group.addEventListener("keydown", (event) => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-      group.click();
+      openSeatModal(seatId);
     }
   });
 
@@ -76,7 +106,7 @@ function drawSeatMap() {
     "aria-label": "Ripley 좌석 배치도"
   });
 
-  // 객석 입구: A열부터 C열까지
+  // 객석 입구
   const entrance = createSvgElement("rect", {
     x: 5,
     y: 48,
@@ -88,7 +118,6 @@ function drawSeatMap() {
 
   svg.appendChild(entrance);
 
-  // 객석 입구 글자: 두 줄로 가로 배치
   const entranceText1 = createSvgElement("text", {
     x: 29,
     y: 119,
@@ -110,7 +139,6 @@ function drawSeatMap() {
   rows.forEach((row, index) => {
     const y = topStart + index * (seatHeight + rowGap);
 
-    // 열 이름 위치 조정
     const rowLabel = createSvgElement("text", {
       x: 78,
       y: y + seatHeight / 2,
@@ -146,5 +174,27 @@ function drawSeatMap() {
   seatMap.innerHTML = "";
   seatMap.appendChild(svg);
 }
+
+// 상세창 닫기
+closeModalButton.addEventListener("click", closeSeatModal);
+
+// 상세창 바깥을 눌러도 닫기
+modal.addEventListener("click", (event) => {
+  if (event.target === modal) {
+    closeSeatModal();
+  }
+});
+
+// ESC 키로 닫기
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !modal.hidden) {
+    closeSeatModal();
+  }
+});
+
+// 후기 작성 버튼은 다음 단계에서 연결
+writeReviewButton.addEventListener("click", () => {
+  alert("후기 작성 기능은 다음 단계에서 추가할 예정이에요!");
+});
 
 drawSeatMap();
