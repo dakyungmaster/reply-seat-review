@@ -124,7 +124,7 @@ body::before {
   display: block;
   flex: 1;
   min-width: 0;
-  height: 8px;
+  height: 12px;
   border-radius: 2px;
   border: 1px solid #cfc5b9;
   background: linear-gradient(
