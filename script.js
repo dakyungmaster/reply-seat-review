@@ -1,20 +1,21 @@
 
-// ===================================
-// RE:PLY
-// Musical Seat Review
-// ===================================
-
-console.log("RE:PLY is ready!");
-
-// 좌석 배치도 영역 가져오기
 const seatMap = document.getElementById("seat-map");
 
-// SVG 네임스페이스
-const SVG_NS = "http://www.w3.org/2000/svg";
+const rows = ["A", "B", "C", "D", "E", "F", "G", "H", "I"];
 
-// SVG 요소 생성 함수
-function createSVGElement(tag, attributes = {}) {
-  const element = document.createElementNS(SVG_NS, tag);
+const seatWidth = 48;
+const seatHeight = 40;
+const seatGap = 5;
+const rowGap = 18;
+
+const leftStart = 110;
+const rightStart = 570;
+const topStart = 48;
+
+const svgNS = "http://www.w3.org/2000/svg";
+
+function createSvgElement(tag, attributes = {}) {
+  const element = document.createElementNS(svgNS, tag);
 
   Object.entries(attributes).forEach(([key, value]) => {
     element.setAttribute(key, value);
@@ -23,158 +24,114 @@ function createSVGElement(tag, attributes = {}) {
   return element;
 }
 
-// 좌석 하나 생성
-function createSeat(svg, row, number, x, y) {
-
-  const group = createSVGElement("g");
-
-  const seatId = `${row}${String(number).padStart(2, "0")}`;
-
-  const rect = createSVGElement("rect", {
-    x: x,
-    y: y,
-    width: 48,
-    height: 40,
-    rx: 2,
-    class: "seat"
+function createSeat(x, y, seatNumber, row) {
+  const group = createSvgElement("g", {
+    class: "seat",
+    "data-seat": `${row}-${seatNumber}`,
+    role: "button",
+    tabindex: "0"
   });
 
-  const text = createSVGElement("text", {
-    x: x + 24,
-    y: y + 20,
-    class: "seat-number"
+  const rect = createSvgElement("rect", {
+    x,
+    y,
+    width: seatWidth,
+    height: seatHeight,
+    rx: 7
   });
 
-  text.textContent = seatId;
+  const text = createSvgElement("text", {
+    x: x + seatWidth / 2,
+    y: y + seatHeight / 2 + 5,
+    "text-anchor": "middle"
+  });
+
+  text.textContent = seatNumber;
 
   group.appendChild(rect);
   group.appendChild(text);
 
-  svg.appendChild(group);
+  group.addEventListener("click", () => {
+    console.log(`${row}열 ${seatNumber}번 좌석 선택`);
+  });
+
+  group.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      group.click();
+    }
+  });
+
+  return group;
 }
 
-// 좌석 배치도 생성
-function createSeatMap() {
-
-  if (!seatMap) {
-    console.error("좌석 배치도 영역을 찾을 수 없습니다.");
-    return;
-  }
-
-  const svg = createSVGElement("svg", {
+function drawSeatMap() {
+  const svg = createSvgElement("svg", {
     viewBox: "0 0 1020 590",
-    class: "seat-map-svg",
+    xmlns: svgNS,
     role: "img",
-    "aria-label": "RE:PLY 공연장 A열부터 I열까지 좌석 배치도"
+    "aria-label": "RE:PLY 좌석 배치도"
   });
 
-  // 입구
-  const entrance = createSVGElement("rect", {
+  const stage = createSvgElement("text", {
+    x: 510,
+    y: 25,
+    "text-anchor": "middle",
+    class: "stage-label"
+  });
+
+  stage.textContent = "STAGE";
+  svg.appendChild(stage);
+
+  const entrance = createSvgElement("text", {
     x: 15,
-    y: 100,
-    width: 70,
-    height: 110,
-    rx: 3,
-    class: "entrance"
-  });
-
-  svg.appendChild(entrance);
-
-  // 입구 글자
-  const entranceText = createSVGElement("text", {
-    x: 50,
-    y: 145,
+    y: 300,
     class: "entrance-label"
   });
 
-  const entranceLine1 = createSVGElement("tspan", {
-    x: 50,
-    dy: 0
-  });
-
-  entranceLine1.textContent = "객석";
-
-  const entranceLine2 = createSVGElement("tspan", {
-    x: 50,
-    dy: 22
-  });
-
-  entranceLine2.textContent = "입구";
-
-  entranceText.appendChild(entranceLine1);
-  entranceText.appendChild(entranceLine2);
-
-  svg.appendChild(entranceText);
-
-  // 좌석 배치
-  const rows = ["A", "B", "C", "D", "E", "F", "G", "H", "I"];
-
-  const leftStart = 110;
-  const rightStart = 570;
-
-  const seatWidth = 48;
-  const seatGap = 5;
-
-  const startY = 48;
-  const rowGap = 58;
+  entrance.textContent = "ENTRANCE";
+  svg.appendChild(entrance);
 
   rows.forEach((row, index) => {
+    const y = topStart + index * (seatHeight + rowGap);
 
-    const y = startY + index * rowGap;
-
-    // A열은 각 블록 6석
-    // B~I열은 각 블록 7석
-    const seatsPerBlock = index === 0 ? 6 : 7;
-
-    // 왼쪽 블록
-    for (let i = 0; i < seatsPerBlock; i++) {
-
-      const x = leftStart + i * (seatWidth + seatGap);
-
-      createSeat(svg, row, i + 1, x, y);
-    }
-
-    // 오른쪽 블록
-    for (let i = 0; i < seatsPerBlock; i++) {
-
-      const x = rightStart + i * (seatWidth + seatGap);
-
-      createSeat(
-        svg,
-        row,
-        seatsPerBlock + i + 1,
-        x,
-        y
-      );
-    }
-
-    // 열 이름
-    const rowLabel = createSVGElement("text", {
-      x: 985,
-      y: y + 20,
+    const rowLabel = createSvgElement("text", {
+      x: 65,
+      y: y + seatHeight / 2 + 5,
+      "text-anchor": "middle",
       class: "row-label"
     });
 
     rowLabel.textContent = `${row}열`;
-
     svg.appendChild(rowLabel);
 
+    const seatCount = index === 0 ? 6 : 7;
+
+    // 왼쪽 블록: A열만 반 칸 오른쪽으로 이동해 중앙 정렬
+    for (let i = 0; i < seatCount; i++) {
+      const x =
+        leftStart +
+        (i + (index === 0 ? 0.5 : 0)) * (seatWidth + seatGap);
+
+      const seatNumber = i + 1;
+
+      svg.appendChild(createSeat(x, y, seatNumber, row));
+    }
+
+    // 오른쪽 블록: A열만 반 칸 오른쪽으로 이동해 중앙 정렬
+    for (let i = 0; i < seatCount; i++) {
+      const x =
+        rightStart +
+        (i + (index === 0 ? 0.5 : 0)) * (seatWidth + seatGap);
+
+      const seatNumber = i + (index === 0 ? 7 : 8);
+
+      svg.appendChild(createSeat(x, y, seatNumber, row));
+    }
   });
 
-  // 기존 내용 제거 후 SVG 삽입
   seatMap.innerHTML = "";
-
   seatMap.appendChild(svg);
-
-  console.log("SVG 좌석 배치도 생성 완료!");
-  console.log("총 좌석 수: 124석");
 }
 
-// 사이트 실행
-function initializeSite() {
-
-  createSeatMap();
-
-}
-
-initializeSite();
+drawSeatMap();
