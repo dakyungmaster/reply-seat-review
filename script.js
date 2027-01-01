@@ -110,8 +110,9 @@ function drawSeatMap() {
   rows.forEach((row, index) => {
     const y = topStart + index * (seatHeight + rowGap);
 
+    // 열 이름 위치 조정
     const rowLabel = createSvgElement("text", {
-      x: 65,
+      x: 78,
       y: y + seatHeight / 2,
       class: "row-label"
     });
