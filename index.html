@@ -1,67 +1,78 @@
 
-
 <!DOCTYPE html>
-
 <html lang="ko">
-
 <head>
-
   <meta charset="UTF-8">
-
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>Ripley | Musical Seat Review</title>
-
   <link rel="stylesheet" href="style.css">
-
 </head>
-
 <body>
 
   <header class="header">
-
     <a href="#" class="logo">Ripley</a>
-
     <p>MUSICAL SEAT ARCHIVE</p>
-
   </header>
 
   <main>
-
     <section class="intro">
-
       <p class="eyebrow">YOUR SEAT, YOUR STORY</p>
-
       <h1>어디에 앉으셨나요?</h1>
-
       <p>리플리의 모든 좌석, 관객들의 생생한 시야 후기.</p>
-
     </section>
 
     <section class="seat-section">
-
       <h2>SEAT MAP</h2>
 
       <div class="seat-container">
-
         <div class="stage">STAGE</div>
-
         <div id="seat-map"></div>
-
       </div>
-
     </section>
-
   </main>
 
   <footer>
-
     <p>Ripley © 2027</p>
-
   </footer>
 
+  <!-- 좌석 상세창 -->
+  <div id="seat-modal" class="modal-overlay" hidden>
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-seat-title">
+
+      <button id="close-modal" class="close-modal" aria-label="닫기">
+        ×
+      </button>
+
+      <p class="modal-eyebrow">SEAT INFORMATION</p>
+
+      <h2 id="modal-seat-title">A05 좌석</h2>
+
+      <div class="modal-rating">
+        <span class="rating-number">-</span>
+        <span class="rating-total">/ 5.0</span>
+      </div>
+
+      <p id="review-count" class="review-count">
+        아직 등록된 후기가 없습니다.
+      </p>
+
+      <div class="modal-divider"></div>
+
+      <h3>관객들의 시야 후기</h3>
+
+      <div id="review-list" class="review-list">
+        <p class="empty-review">
+          아직 등록된 후기가 없습니다.
+        </p>
+      </div>
+
+      <button id="write-review-button" class="write-review-button">
+        후기 작성하기
+      </button>
+
+    </div>
+  </div>
+
   <script src="script.js"></script>
-
 </body>
-
 </html>
