@@ -1,3 +1,4 @@
+
 const seatMap = document.getElementById("seat-map");
 
 const rows = ["A", "B", "C", "D", "E", "F", "G", "H", "I"];
@@ -75,28 +76,36 @@ function drawSeatMap() {
     "aria-label": "Ripley 좌석 배치도"
   });
 
-  // 객석 입구: A열부터 C열까지 길게 배치
+  // 객석 입구: A열부터 C열까지
   const entrance = createSvgElement("rect", {
     x: 5,
     y: 48,
     width: 48,
     height: 156,
-    rx: 6,
+    rx: 4,
     class: "entrance"
   });
 
   svg.appendChild(entrance);
 
-  // 객석 입구 라벨
-  const entranceLabel = createSvgElement("text", {
+  // 객석 입구 글자: 두 줄로 가로 배치
+  const entranceText1 = createSvgElement("text", {
     x: 29,
-    y: 126,
-    class: "entrance-label",
-    transform: "rotate(-90 29 126)"
+    y: 119,
+    class: "entrance-label"
   });
 
-  entranceLabel.textContent = "객석 입구";
-  svg.appendChild(entranceLabel);
+  entranceText1.textContent = "객석";
+  svg.appendChild(entranceText1);
+
+  const entranceText2 = createSvgElement("text", {
+    x: 29,
+    y: 139,
+    class: "entrance-label"
+  });
+
+  entranceText2.textContent = "입구";
+  svg.appendChild(entranceText2);
 
   rows.forEach((row, index) => {
     const y = topStart + index * (seatHeight + rowGap);
