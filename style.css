@@ -99,6 +99,8 @@ body {
   fill: #f5f2ec;
   stroke: #c8c1b7;
   stroke-width: 1.5;
+  cursor: pointer;
+  transition: fill 0.2s, stroke 0.2s;
 }
 
 .seat-number {
@@ -107,6 +109,25 @@ body {
   font-weight: 600;
   text-anchor: middle;
   dominant-baseline: middle;
+  pointer-events: none;
+}
+
+.seat-map-svg g[data-seat] {
+  cursor: pointer;
+}
+
+.seat-map-svg g[data-seat]:hover .seat {
+  fill: #e2d0be;
+  stroke: #96745c;
+}
+
+.seat-map-svg g[data-seat]:focus {
+  outline: none;
+}
+
+.seat-map-svg g[data-seat]:focus .seat {
+  stroke: #70503c;
+  stroke-width: 3;
 }
 
 .row-label {
@@ -128,10 +149,127 @@ body {
   text-anchor: middle;
 }
 
+/* 좌석 상세창 */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(30, 25, 21, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: #fffefa;
+  border: 1px solid #e5e1da;
+  border-radius: 16px;
+  padding: 35px 28px 28px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+}
+
+.close-modal {
+  position: absolute;
+  top: 12px;
+  right: 17px;
+  border: none;
+  background: none;
+  color: #777;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.modal-eyebrow {
+  color: #9b755b;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.modal-content h2 {
+  color: #252525;
+  font-size: 25px;
+  margin-bottom: 18px;
+}
+
+.modal-rating {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.rating-number {
+  color: #493022;
+  font-size: 38px;
+  font-weight: bold;
+}
+
+.rating-total {
+  color: #999;
+  font-size: 14px;
+}
+
+.review-count {
+  color: #888;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.modal-divider {
+  height: 1px;
+  background: #e5e1da;
+  margin: 25px 0;
+}
+
+.modal-content h3 {
+  font-size: 15px;
+  margin-bottom: 15px;
+}
+
+.empty-review {
+  color: #999;
+  font-size: 13px;
+  padding: 20px 0;
+}
+
+.write-review-button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  background: #70503c;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.write-review-button:hover {
+  background: #493022;
+}
+
 footer {
   padding: 25px;
   text-align: center;
   border-top: 1px solid #dedbd5;
   color: #999;
   font-size: 11px;
+}
+
+@media (max-width: 600px) {
+  .modal-content {
+    padding: 32px 22px 24px;
+  }
 }
