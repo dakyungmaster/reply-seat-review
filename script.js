@@ -141,7 +141,7 @@ function drawSeatMap() {
     const y = topStart + index * (seatHeight + rowGap);
 
     const rowLabel = createSvgElement("text", {
-      x: 78,
+      x: 95,
       y: y + seatHeight / 2,
       class: "row-label"
     });
