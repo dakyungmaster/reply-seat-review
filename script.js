@@ -29,8 +29,11 @@ const svgNS = "http://www.w3.org/2000/svg";
 let selectedSeat = null;
 let selectedRating = 0;
 
-// 좌석별 후기 임시 저장
+// 데이터베이스에서 불러온 좌석별 후기
 const reviews = {};
+
+// 서버 API 주소
+const API_URL = "/api/reviews";
 
 const ratingColors = [
   { score: 1, color: "#EEE2D4" },
@@ -146,7 +149,8 @@ function renderReviews(seatId) {
 
     const stars = document.createElement("div");
     stars.className = "review-stars";
-    stars.textContent = "★".repeat(review.rating) +
+    stars.textContent =
+      "★".repeat(review.rating) +
       "☆".repeat(5 - review.rating);
 
     const content = document.createElement("p");
@@ -157,6 +161,57 @@ function renderReviews(seatId) {
 
     reviewList.appendChild(item);
   });
+}
+
+// 데이터베이스에서 모든 후기 불러오기
+async function loadReviews() {
+  try {
+    const response = await fetch(API_URL);
+
+    if (!response.ok) {
+      throw new Error("후기를 불러오지 못했습니다.");
+    }
+
+    const data = await response.json();
+
+    Object.keys(reviews).forEach((key) => {
+      delete reviews[key];
+    });
+
+    (data.reviews || []).forEach((review) => {
+      const seatId = review.seat_id;
+
+      if (!reviews[seatId]) {
+        reviews[seatId] = [];
+      }
+
+      reviews[seatId].push({
+        rating: Number(review.rating),
+        text: review.review_text
+      });
+    });
+
+    // 모든 좌석 색상 갱신
+    rows.forEach((row, index) => {
+      const seatCount = index === 0 ? 6 : 7;
+
+      for (let i = 1; i <= seatCount; i++) {
+        updateSeatAppearance(`${row}${String(i).padStart(2, "0")}`);
+      }
+
+      for (let i = index === 0 ? 7 : 8; i <= (index === 0 ? 12 : 14); i++) {
+        updateSeatAppearance(`${row}${String(i).padStart(2, "0")}`);
+      }
+    });
+
+    if (selectedSeat) {
+      renderReviews(selectedSeat);
+    }
+
+  } catch (error) {
+    console.error("후기 불러오기 오류:", error);
+    alert("후기를 불러오지 못했어요. 잠시 후 새로고침해 주세요.");
+  }
 }
 
 // 별점 선택 상태 초기화
@@ -225,8 +280,8 @@ ratingSelect.addEventListener("click", (event) => {
     `${selectedRating}점 / 5점`;
 });
 
-// 후기 등록
-reviewForm.addEventListener("submit", (event) => {
+// 후기 등록 및 데이터베이스 저장
+reviewForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const text = reviewText.value.trim();
@@ -241,21 +296,48 @@ reviewForm.addEventListener("submit", (event) => {
     return;
   }
 
-  if (!reviews[selectedSeat]) {
-    reviews[selectedSeat] = [];
+  const submitButton = reviewForm.querySelector(
+    'button[type="submit"]'
+  );
+
+  if (submitButton) {
+    submitButton.disabled = true;
   }
 
-  reviews[selectedSeat].push({
-    rating: selectedRating,
-    text: text
-  });
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        seatId: selectedSeat,
+        rating: selectedRating,
+        text: text
+      })
+    });
 
-  updateSeatAppearance(selectedSeat);
-  renderReviews(selectedSeat);
+    const data = await response.json();
 
-  resetReviewForm();
+    if (!response.ok) {
+      throw new Error(data.error || "후기 저장에 실패했습니다.");
+    }
 
-  alert("후기가 등록되었어요!");
+    // 서버에 저장된 후 다시 전체 후기 불러오기
+    await loadReviews();
+
+    resetReviewForm();
+
+    alert("후기가 등록되었어요!");
+
+  } catch (error) {
+    console.error("후기 저장 오류:", error);
+    alert("후기를 저장하지 못했어요. 잠시 후 다시 시도해 주세요.");
+  } finally {
+    if (submitButton) {
+      submitButton.disabled = false;
+    }
+  }
 });
 
 // 좌석 생성
@@ -398,4 +480,6 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+// 좌석 배치도 생성 후 저장된 후기 불러오기
 drawSeatMap();
+loadReviews();
