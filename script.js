@@ -1,4 +1,3 @@
-
 const seatMap = document.getElementById("seat-map");
 
 const rows = ["A", "B", "C", "D", "E", "F", "G", "H", "I"];
@@ -76,23 +75,24 @@ function drawSeatMap() {
     "aria-label": "Ripley 좌석 배치도"
   });
 
-  // 객석 입구: A열 옆으로 위쪽 이동
+  // 객석 입구: A열부터 C열까지 길게 배치
   const entrance = createSvgElement("rect", {
     x: 5,
-    y: 20,
-    width: 38,
-    height: 52,
-    rx: 5,
+    y: 48,
+    width: 48,
+    height: 156,
+    rx: 6,
     class: "entrance"
   });
 
   svg.appendChild(entrance);
 
+  // 객석 입구 라벨
   const entranceLabel = createSvgElement("text", {
-    x: 24,
-    y: 46,
+    x: 29,
+    y: 126,
     class: "entrance-label",
-    transform: "rotate(-90 24 46)"
+    transform: "rotate(-90 29 126)"
   });
 
   entranceLabel.textContent = "객석 입구";
