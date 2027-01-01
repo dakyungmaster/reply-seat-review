@@ -76,10 +76,10 @@ function drawSeatMap() {
     "aria-label": "Ripley 좌석 배치도"
   });
 
-  // 객석 입구: 왼쪽 블록 A열 옆
+  // 객석 입구: A열 옆으로 위쪽 이동
   const entrance = createSvgElement("rect", {
     x: 5,
-    y: 42,
+    y: 20,
     width: 38,
     height: 52,
     rx: 5,
@@ -90,9 +90,9 @@ function drawSeatMap() {
 
   const entranceLabel = createSvgElement("text", {
     x: 24,
-    y: 68,
+    y: 46,
     class: "entrance-label",
-    transform: "rotate(-90 24 68)"
+    transform: "rotate(-90 24 46)"
   });
 
   entranceLabel.textContent = "객석 입구";
