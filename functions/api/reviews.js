@@ -1,3 +1,4 @@
+
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
@@ -66,3 +67,5 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "후기를 저장하지 못했습니다." }, 500);
   }
 }
+
+// Ripley deployment update
