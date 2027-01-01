@@ -1,55 +1,103 @@
 
+
 <!DOCTYPE html>
+
 <html lang="ko">
+
 <head>
+
   <meta charset="UTF-8">
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Ripley | Musical Seat Review</title>
+
   <link rel="stylesheet" href="style.css">
+
 </head>
+
 <body>
 
   <header class="header">
+
     <a href="#" class="logo">Ripley</a>
+
     <p>MUSICAL SEAT ARCHIVE</p>
+
   </header>
 
   <main>
+
     <section class="intro">
+
       <p class="eyebrow">YOUR SEAT, YOUR STORY</p>
+
       <h1>사라질 순간을 붙잡아</h1>
+
       <p>리플리의 모든 좌석, 관객들의 생생한 시야 후기.</p>
+
     </section>
 
     <section class="seat-section">
+
       <h2>SEAT MAP</h2>
+
       <div class="seat-container">
+
         <div class="stage">STAGE</div>
+
+        <div class="rating-guide">
+
+          <div class="rating-guide-labels">
+
+            <span>0.0</span>
+
+            <span>5.0</span>
+
+          </div>
+
+          <div class="rating-guide-gradient"></div>
+
+        </div>
+
         <div id="seat-map"></div>
+
       </div>
+
     </section>
+
   </main>
 
   <footer>
+
     <p>Ripley © 2027</p>
+
   </footer>
 
   <!-- 좌석 상세창 -->
+
   <div id="seat-modal" class="modal-overlay" hidden>
+
     <div class="modal-content" role="dialog" aria-modal="true">
 
       <button id="close-modal" class="close-modal" aria-label="닫기">×</button>
 
       <p class="modal-eyebrow">SEAT INFORMATION</p>
+
       <h2 id="modal-seat-title">A05 좌석</h2>
 
       <div class="modal-rating">
+
         <span class="rating-number">-</span>
+
         <span class="rating-total">/ 5.0</span>
+
       </div>
 
       <p id="review-count" class="review-count">
+
         아직 등록된 후기가 없습니다.
+
       </p>
 
       <div class="modal-divider"></div>
@@ -57,15 +105,21 @@
       <h3>관객들의 시야 후기</h3>
 
       <div id="review-list" class="review-list">
+
         <p class="empty-review">아직 등록된 후기가 없습니다.</p>
+
       </div>
 
       <button id="write-review-button" class="write-review-button">
+
         후기 작성하기
+
       </button>
 
       <!-- 후기 작성 영역 -->
+
       <form id="review-form" class="review-form" hidden>
+
         <div class="modal-divider"></div>
 
         <h3>나의 관람 후기</h3>
@@ -73,38 +127,59 @@
         <label class="form-label">별점을 선택해 주세요.</label>
 
         <div class="rating-select" id="rating-select">
+
           <button type="button" data-rating="1">★</button>
+
           <button type="button" data-rating="2">★</button>
+
           <button type="button" data-rating="3">★</button>
+
           <button type="button" data-rating="4">★</button>
+
           <button type="button" data-rating="5">★</button>
+
         </div>
 
         <p id="selected-rating-text" class="selected-rating-text">
+
           별점을 선택해 주세요.
+
         </p>
 
         <label for="review-text" class="form-label">
+
           시야 후기를 작성해 주세요.
+
         </label>
 
         <textarea
+
           id="review-text"
+
           placeholder="예: 배우 표정이 잘 보이고 무대 전체가 한눈에 들어왔어요. 다만 무대 왼쪽 끝은 조금 가려졌어요."
+
           required
+
           maxlength="1000"
+
         ></textarea>
 
         <p class="form-help">최대 1,000자까지 작성할 수 있어요.</p>
 
         <button type="submit" class="submit-review-button">
+
           후기 등록하기
+
         </button>
+
       </form>
 
     </div>
+
   </div>
 
   <script src="script.js"></script>
+
 </body>
+
 </html>
