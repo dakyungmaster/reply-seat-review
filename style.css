@@ -117,8 +117,8 @@ body {
 }
 
 .seat-map-svg g[data-seat]:hover .seat {
-  fill: #e2d0be;
   stroke: #96745c;
+  stroke-width: 2.5;
 }
 
 .seat-map-svg g[data-seat]:focus {
@@ -149,6 +149,14 @@ body {
   text-anchor: middle;
 }
 
+footer {
+  padding: 25px;
+  text-align: center;
+  border-top: 1px solid #dedbd5;
+  color: #999;
+  font-size: 11px;
+}
+
 /* 좌석 상세창 */
 
 .modal-overlay {
@@ -162,7 +170,8 @@ body {
   padding: 20px;
 }
 
-.modal-overlay[hidden] {
+.modal-overlay[hidden],
+.review-form[hidden] {
   display: none;
 }
 
@@ -243,7 +252,32 @@ body {
   padding: 20px 0;
 }
 
-.write-review-button {
+.review-item {
+  padding: 15px 0;
+  border-bottom: 1px solid #eee9e2;
+}
+
+.review-item:last-child {
+  border-bottom: none;
+}
+
+.review-stars {
+  color: #9a7054;
+  font-size: 16px;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.review-item p {
+  color: #51483f;
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.write-review-button,
+.submit-review-button {
   width: 100%;
   margin-top: 20px;
   padding: 15px;
@@ -256,16 +290,79 @@ body {
   cursor: pointer;
 }
 
-.write-review-button:hover {
+.write-review-button:hover,
+.submit-review-button:hover {
   background: #493022;
 }
 
-footer {
-  padding: 25px;
-  text-align: center;
-  border-top: 1px solid #dedbd5;
+/* 후기 작성 폼 */
+
+.review-form {
+  margin-top: 10px;
+}
+
+.form-label {
+  display: block;
+  color: #51483f;
+  font-size: 13px;
+  font-weight: bold;
+  margin: 20px 0 12px;
+}
+
+.rating-select {
+  display: flex;
+  gap: 8px;
+}
+
+.rating-select button {
+  border: none;
+  background: none;
+  color: #d8d0c6;
+  font-size: 34px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.rating-select button.active {
+  color: #9a7054;
+}
+
+.selected-rating-text {
+  color: #9b755b;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+#review-text {
+  width: 100%;
+  min-height: 130px;
+  resize: vertical;
+  border: 1px solid #ded8cf;
+  border-radius: 8px;
+  background: white;
+  padding: 13px;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.7;
+  outline: none;
+}
+
+#review-text:focus {
+  border-color: #9b755b;
+}
+
+#review-text::placeholder {
+  color: #aaa;
+}
+
+.form-help {
   color: #999;
   font-size: 11px;
+  margin-top: 7px;
+}
+
+.submit-review-button {
+  margin-top: 18px;
 }
 
 @media (max-width: 600px) {
