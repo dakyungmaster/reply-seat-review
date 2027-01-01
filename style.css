@@ -6,14 +6,33 @@
 }
 
 body {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
   background: #f8f7f4;
   color: #252525;
   font-family: Arial, sans-serif;
 }
 
+/* 은은한 기록실 배경 사진 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      rgba(248, 247, 244, 0.82),
+      rgba(248, 247, 244, 0.88)
+    ),
+    url("IMG_2525.jpeg") center top / cover no-repeat;
+  pointer-events: none;
+}
+
 .header {
   padding: 25px 7%;
   border-bottom: 1px solid #dedbd5;
+  background: rgba(248, 247, 244, 0.55);
 }
 
 .logo {
@@ -32,18 +51,18 @@ body {
 }
 
 .intro {
-  padding: 35px 7% 45px;
+  padding: 65px 7% 45px;
 }
 
 .eyebrow {
   color: #9b755b;
   font-size: 11px;
   letter-spacing: 3px;
-  margin-bottom: 12px;
+  margin-bottom: 15px;
 }
 
 .intro h1 {
-  font-size: clamp(25px, 5.5vw, 36px);
+  font-size: clamp(27px, 6vw, 42px);
   margin-bottom: 15px;
 }
 
@@ -63,7 +82,7 @@ body {
 }
 
 .seat-container {
-  background: white;
+  background: #fff;
   border: 1px solid #e5e1da;
   border-radius: 12px;
   padding: 30px 15px;
@@ -155,6 +174,7 @@ footer {
   border-top: 1px solid #dedbd5;
   color: #999;
   font-size: 11px;
+  background: rgba(248, 247, 244, 0.55);
 }
 
 /* 좌석 상세창 */
