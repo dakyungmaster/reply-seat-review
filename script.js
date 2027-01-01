@@ -73,15 +73,15 @@ function drawSeatMap() {
     viewBox: "0 0 1020 590",
     class: "seat-map-svg",
     role: "img",
-    "aria-label": "RE:PLY 좌석 배치도"
+    "aria-label": "Ripley 좌석 배치도"
   });
 
-  // 객석 입구
+  // 객석 입구: 왼쪽 블록 A열 옆
   const entrance = createSvgElement("rect", {
-    x: 10,
-    y: 240,
+    x: 5,
+    y: 42,
     width: 38,
-    height: 120,
+    height: 52,
     rx: 5,
     class: "entrance"
   });
@@ -89,10 +89,10 @@ function drawSeatMap() {
   svg.appendChild(entrance);
 
   const entranceLabel = createSvgElement("text", {
-    x: 29,
-    y: 300,
+    x: 24,
+    y: 68,
     class: "entrance-label",
-    transform: "rotate(-90 29 300)"
+    transform: "rotate(-90 24 68)"
   });
 
   entranceLabel.textContent = "객석 입구";
@@ -101,7 +101,6 @@ function drawSeatMap() {
   rows.forEach((row, index) => {
     const y = topStart + index * (seatHeight + rowGap);
 
-    // 열 이름
     const rowLabel = createSvgElement("text", {
       x: 65,
       y: y + seatHeight / 2,
@@ -113,7 +112,7 @@ function drawSeatMap() {
 
     const seatCount = index === 0 ? 6 : 7;
 
-    // 왼쪽 좌석 블록
+    // 왼쪽 블록
     for (let i = 0; i < seatCount; i++) {
       const x =
         leftStart +
@@ -122,7 +121,7 @@ function drawSeatMap() {
       svg.appendChild(createSeat(x, y, i + 1, row));
     }
 
-    // 오른쪽 좌석 블록
+    // 오른쪽 블록
     for (let i = 0; i < seatCount; i++) {
       const x =
         rightStart +
