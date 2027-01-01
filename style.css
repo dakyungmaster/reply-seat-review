@@ -15,6 +15,7 @@ body {
 }
 
 /* 은은한 기록실 배경 사진 */
+
 body::before {
   content: "";
   position: fixed;
@@ -101,6 +102,45 @@ body::before {
   letter-spacing: 5px;
 }
 
+/* 좌석 평점 색상 안내 */
+
+.rating-guide {
+  display: block;
+  width: 75%;
+  max-width: 500px;
+  margin: -10px auto 25px;
+}
+
+.rating-guide-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 7px;
+  color: #8b8177;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+}
+
+.rating-guide-gradient {
+  display: block;
+  width: 100%;
+  height: 12px;
+  min-height: 12px;
+  border-radius: 20px;
+  background: linear-gradient(
+    90deg,
+    #F5F2EC 0%,
+    #EEE2D4 20%,
+    #E2D0BE 30%,
+    #D5BDA7 40%,
+    #C5A58B 50%,
+    #B18C6E 60%,
+    #9A7054 70%,
+    #80563D 80%,
+    #64412F 90%,
+    #493022 100%
+  );
+}
+
 #seat-map {
   width: 100%;
   overflow-x: auto;
@@ -165,7 +205,6 @@ body::before {
   fill: white;
   font-size: 13px;
   font-weight: bold;
-  text-anchor: middle;
 }
 
 footer {
@@ -389,40 +428,4 @@ footer {
   .modal-content {
     padding: 32px 22px 24px;
   }
-}
-
-/* 좌석 평점 색상 안내 */
-
-.rating-guide {
-  width: 75%;
-  max-width: 500px;
-  margin: -10px auto 25px;
-}
-
-.rating-guide-labels {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 6px;
-  color: #8b8177;
-  font-size: 10px;
-  letter-spacing: 0.5px;
-}
-
-.rating-guide-gradient {
-  width: 100%;
-  height: 9px;
-  border-radius: 20px;
-  background: linear-gradient(
-    to right,
-    #F5F2EC 0%,
-    #EEE2D4 20%,
-    #E2D0BE 30%,
-    #D5BDA7 40%,
-    #C5A58B 50%,
-    #B18C6E 60%,
-    #9A7054 70%,
-    #80563D 80%,
-    #64412F 90%,
-    #493022 100%
-  );
 }
