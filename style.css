@@ -73,7 +73,7 @@ body {
 .stage {
   width: 75%;
   max-width: 500px;
-  margin: 0 auto 40px;
+  margin: 0 auto 25px;
   padding: 12px;
   text-align: center;
   background: #252525;
@@ -85,6 +85,47 @@ body {
 #seat-map {
   width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.seat-map-svg {
+  display: block;
+  width: 100%;
+  min-width: 760px;
+  height: auto;
+}
+
+.seat {
+  fill: #f5f2ec;
+  stroke: #c8c1b7;
+  stroke-width: 1.5;
+}
+
+.seat-number {
+  fill: #51483f;
+  font-size: 16px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.row-label {
+  fill: #51483f;
+  font-size: 18px;
+  font-weight: bold;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.entrance {
+  fill: #aaa49b;
+}
+
+.entrance-label {
+  fill: white;
+  font-size: 16px;
+  font-weight: bold;
+  text-anchor: middle;
 }
 
 footer {
