@@ -1,0 +1,96 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #f8f7f4;
+  color: #252525;
+  font-family: Arial, sans-serif;
+}
+
+.header {
+  padding: 25px 7%;
+  border-bottom: 1px solid #dedbd5;
+}
+
+.logo {
+  color: #252525;
+  font-size: 30px;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: 2px;
+}
+
+.header p {
+  margin-top: 5px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #888;
+}
+
+.intro {
+  padding: 65px 7% 45px;
+}
+
+.eyebrow {
+  color: #9b755b;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.intro h1 {
+  font-size: clamp(27px, 6vw, 42px);
+  margin-bottom: 15px;
+}
+
+.intro > p:last-child {
+  color: #777;
+  font-size: 14px;
+}
+
+.seat-section {
+  padding: 20px 7% 70px;
+}
+
+.seat-section h2 {
+  font-size: 17px;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.seat-container {
+  background: white;
+  border: 1px solid #e5e1da;
+  border-radius: 12px;
+  padding: 30px 15px;
+  min-height: 300px;
+}
+
+.stage {
+  width: 75%;
+  max-width: 500px;
+  margin: 0 auto 40px;
+  padding: 12px;
+  text-align: center;
+  background: #252525;
+  color: white;
+  font-size: 12px;
+  letter-spacing: 5px;
+}
+
+#seat-map {
+  width: 100%;
+  overflow-x: auto;
+}
+
+footer {
+  padding: 25px;
+  text-align: center;
+  border-top: 1px solid #dedbd5;
+  color: #999;
+  font-size: 11px;
+}
