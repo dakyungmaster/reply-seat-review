@@ -13,8 +13,9 @@ const seatHeight = 40;
 const seatGap = 5;
 const rowGap = 18;
 
-const leftStart = 110;
-const rightStart = 570;
+// 좌석 블록 위치 조정
+const leftStart = 130;
+const rightStart = 550;
 const topStart = 48;
 
 const svgNS = "http://www.w3.org/2000/svg";
